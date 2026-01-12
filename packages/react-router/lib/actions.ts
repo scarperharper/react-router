@@ -15,7 +15,7 @@ export function throwIfPotentialCSRFAttack(
         // This seems to be an CSRF attack. We should not proceed with the action.
         throw new Error(
           `${host.type} header does not match \`origin\` header from a forwarded ` +
-            `action request. Aborting the action.`,
+            `action request. Aborting the action. ${JSON.stringify({ originDomain, host, allowedActionOrigins})}`,
         );
       } else {
         // This is an attack. We should not proceed with the action.
